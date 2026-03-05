@@ -35,6 +35,8 @@ class Settings:
     # Digest
     digest_top_n: int = int(os.getenv("RSSAGG_DIGEST_TOP_N", "10"))
     digest_trends_n: int = int(os.getenv("RSSAGG_DIGEST_TRENDS_N", "5"))
+    digest_item_summary_len: int = int(os.getenv("RSSAGG_DIGEST_ITEM_SUMMARY_LEN", "88"))
+    digest_max_chars: int = int(os.getenv("RSSAGG_DIGEST_MAX_CHARS", "3600"))
 
     # Telegram
     tg_channel: str = os.getenv("RSSAGG_TG_CHANNEL", "telegram")
