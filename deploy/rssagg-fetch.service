@@ -1,0 +1,11 @@
+[Unit]
+Description=RSS Aggregator Fetch Feeds
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/.openclaw/workspace/rss-agg
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/etc/default/rssagg
+ExecStart=/root/.openclaw/workspace/rss-agg/scripts/daily_job.sh

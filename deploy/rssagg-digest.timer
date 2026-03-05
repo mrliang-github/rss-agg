@@ -1,0 +1,9 @@
+[Unit]
+Description=Send RSS daily digest at 09:00 Beijing
+
+[Timer]
+OnCalendar=*-*-* 09:00:00 Asia/Shanghai
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,17 @@
+[Unit]
+Description=RSS Aggregator Web
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/.openclaw/workspace/rss-agg
+Environment=PYTHONUNBUFFERED=1
+# Optional override file: /etc/default/rssagg
+EnvironmentFile=-/etc/default/rssagg
+ExecStart=/usr/bin/python3 -m uvicorn rssagg.app:app --host 0.0.0.0 --port 8787
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
